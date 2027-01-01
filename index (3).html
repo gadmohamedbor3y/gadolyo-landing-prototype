@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Gadolyo HQ — متجر</title>
+<meta name="description" content="متجر Gadolyo HQ — صفحة هبوط مبنية من بيانات المساحة نفسها." />
+<meta name="theme-color" content="#FBF6EF" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#FBF6EF;
+    --surface:#FFFFFF;
+    --ink:#2B2320;
+    --ink-soft:#6F6058;
+    --line:#E9DFD4;
+    --brand:#B4553C;
+    --brand-soft:#F3E3DC;
+    --green:#3F7A63;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(43,35,32,.08);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;
+    font-size:15px;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  html[lang="en"] body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+  .wrap{max-width:1080px;margin:0 auto;padding-inline:16px}
+
+  /* announcement */
+  .announce{
+    background:var(--ink);color:#FBF6EF;font-size:12.5px;letter-spacing:.2px;
+    text-align:center;padding:8px 14px;
+  }
+
+  /* header */
+  .site{
+    position:sticky;top:0;z-index:40;background:rgba(251,246,239,.92);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  }
+  .site-in{display:flex;align-items:center;gap:10px;min-height:62px}
+  .mark{
+    width:42px;height:42px;border-radius:13px;background:var(--brand);color:#fff;
+    display:grid;place-items:center;font-weight:700;font-size:19px;flex:0 0 auto;
+    letter-spacing:-.5px;
+  }
+  .mark.small{width:34px;height:34px;border-radius:11px;font-size:15px}
+  .brandname{font-weight:700;font-size:16px;line-height:1.2}
+  .brandsub{font-size:11.5px;color:var(--ink-soft);line-height:1.2;margin-top:2px}
+  .head-actions{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
+  .chip-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);
+    background:var(--surface);font-size:13px;font-weight:600;
+  }
+  .chip-btn.wa{background:var(--green);border-color:var(--green);color:#fff}
+
+  /* hero */
+  .hero{padding:22px 0 6px}
+  .hero-grid{display:grid;gap:22px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;background:var(--brand-soft);
+    color:#8A3B27;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:600;
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--brand)}
+  h1{
+    font-size:clamp(28px,8.2vw,44px);line-height:1.25;letter-spacing:-.5px;
+    margin:14px 0 10px;font-weight:700;text-wrap:balance;
+  }
+  .lede{color:var(--ink-soft);font-size:15px;margin:0 0 18px;max-width:46ch}
+  .cta-row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:50px;padding:0 22px;border-radius:14px;font-weight:600;font-size:14.5px;
+    transition:transform .15s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(180,85,60,.25)}
+  .btn-ghost{background:var(--surface);border:1px solid var(--line)}
+  .hero-visual{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:460px;margin-inline:auto}
+  .hero-visual .tile{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--surface);aspect-ratio:1/1}
+  .hero-visual .tile svg{width:100%;height:100%}
+
+  /* value strip */
+  .strip{display:grid;grid-template-columns:1fr;gap:10px;margin:26px 0 4px}
+  .strip-item{
+    display:flex;gap:12px;align-items:flex-start;background:var(--surface);
+    border:1px solid var(--line);border-radius:14px;padding:12px 14px;
+  }
+  .strip-item svg{flex:0 0 auto;margin-top:2px}
+  .strip-item b{display:block;font-size:13.5px}
+  .strip-item span{font-size:12.5px;color:var(--ink-soft)}
+
+  /* section heading */
+  .sec-head{display:flex;align-items:baseline;gap:10px;margin:34px 0 12px}
+  .sec-head h2{font-size:19px;margin:0;font-weight:700}
+  .sec-head span{font-size:12.5px;color:var(--ink-soft)}
+
+  /* categories */
+  .cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .cats::-webkit-scrollbar{display:none}
+  .cat{
+    flex:0 0 auto;min-height:36px;padding:0 15px;border-radius:999px;border:1px solid var(--line);
+    background:var(--surface);font-size:13px;font-weight:600;color:var(--ink-soft);
+  }
+  .cat[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+  /* products */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;margin-top:14px}
+  .card{background:transparent;text-align:start;padding:0;display:block;width:100%;transition:transform .18s ease}
+  .card:hover{transform:translateY(-3px)}
+  .card-media{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+  .card-media svg{display:block;width:100%;height:auto}
+  .badge{
+    position:absolute;top:8px;inset-inline-start:8px;background:var(--surface);
+    border-radius:999px;padding:3px 10px;font-size:11px;font-weight:600;border:1px solid var(--line);
+  }
+  .badge.sale{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .card h3{font-size:13.5px;font-weight:600;margin:8px 0 2px;line-height:1.5}
+  .price{display:flex;align-items:baseline;gap:8px;font-size:13.5px}
+  .price b{font-weight:700}
+  .price s{color:var(--ink-soft);font-size:12px;font-weight:400}
+  .stock{font-size:11.5px;color:var(--brand);margin-top:2px}
+
+  /* about / policies / contact */
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .about-grid{display:grid;gap:16px}
+  .about-grid p{margin:0;color:var(--ink-soft);font-size:14px;white-space:pre-line}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stat{background:var(--paper);border-radius:14px;padding:12px}
+  .stat b{display:block;font-size:20px;line-height:1.2}
+  .stat span{font-size:11.5px;color:var(--ink-soft)}
+  .policies{display:grid;gap:10px;margin-top:14px}
+  .policy{display:flex;gap:10px;font-size:13.5px;color:var(--ink-soft)}
+  .policy b{color:var(--ink);font-weight:600}
+  .contact-card{display:grid;gap:12px}
+  .contact-row{display:flex;gap:10px;align-items:center;font-size:13.5px;color:var(--ink-soft)}
+  .contact-row svg{flex:0 0 auto;color:var(--brand)}
+
+  /* footer */
+  footer{margin-top:40px;border-top:1px solid var(--line);padding:26px 0 84px}
+  .foot-in{display:grid;gap:16px}
+  .foot-brand{display:flex;align-items:center;gap:10px}
+  .foot-links{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink-soft)}
+  .powered{font-size:11.5px;color:var(--ink-soft)}
+  .powered b{font-weight:600;color:var(--ink)}
+
+  /* product sheet */
+  .sheet-bg{
+    position:fixed;inset:0;background:rgba(43,35,32,.45);z-index:60;
+    display:none;align-items:flex-end;justify-content:center;padding:0;
+  }
+  .sheet-bg.open{display:flex}
+  .sheet{
+    background:var(--paper);width:100%;max-width:520px;max-height:92vh;overflow:auto;
+    border-radius:22px 22px 0 0;padding:0 0 22px;box-shadow:var(--shadow);
+    animation:up .22s ease;
+  }
+  @keyframes up{from{transform:translateY(18px);opacity:.6}to{transform:none;opacity:1}}
+  .sheet-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .sheet-head b{font-size:15px}
+  .sheet-close{margin-inline-start:auto;width:34px;height:34px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-size:16px}
+  .sheet-media{background:var(--surface);border-bottom:1px solid var(--line);max-height:280px;overflow:hidden}
+  .sheet-media svg{width:100%;height:280px}
+  .sheet-body{padding:16px}
+  .sheet-body h3{margin:0 0 4px;font-size:19px}
+  .sheet-body .desc{color:var(--ink-soft);font-size:14px;margin:10px 0 0;white-space:pre-line}
+  .qty{display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);width:fit-content;margin-top:16px}
+  .qty button{width:44px;height:44px;font-size:18px}
+  .qty span{width:44px;text-align:center;font-weight:600}
+  .sheet-actions{display:grid;gap:8px;margin-top:16px}
+  .note{font-size:11.5px;color:var(--ink-soft);text-align:center}
+
+  /* data source overlay */
+  .srctoggle{
+    position:fixed;bottom:16px;inset-inline-end:16px;z-index:70;
+    background:var(--ink);color:#FBF6EF;border-radius:999px;min-height:44px;padding:0 18px;
+    font-size:12.5px;font-weight:600;box-shadow:0 10px 24px rgba(43,35,32,.28);
+  }
+  body.show-src [data-src]{outline:1.5px dashed #3080FF;outline-offset:3px;position:relative}
+  body.show-src [data-src]::after{
+    content:attr(data-src);position:absolute;top:-12px;inset-inline-start:6px;
+    background:#3080FF;color:#fff;font-size:9.5px;line-height:1.3;padding:3px 6px;
+    border-radius:5px;font-family:ui-monospace,monospace;direction:ltr;z-index:5;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(240px,68vw);
+  }
+  .src-note{
+    display:none;background:#EAF1FF;border:1px solid #B9D0FF;color:#1B3E80;
+    border-radius:14px;padding:12px 14px;font-size:12.5px;margin-top:16px;
+  }
+  body.show-src .src-note{display:block}
+
+  @media (max-width:380px){
+    .brandname{font-size:14px}
+    .brandsub{display:none}
+    .mark{width:36px;height:36px;border-radius:11px;font-size:16px}
+    #waTopLabel{display:none}
+    .chip-btn{padding:0 11px}
+  }
+
+  @media (min-width:720px){
+    .hero{padding:36px 0 10px}
+    .hero-grid{grid-template-columns:1.05fr .95fr;align-items:center;gap:40px}
+    .strip{grid-template-columns:repeat(3,1fr)}
+    .grid{grid-template-columns:repeat(3,1fr);gap:22px 18px}
+    .about-grid{grid-template-columns:1.15fr .85fr;gap:28px;align-items:start}
+    .foot-in{grid-template-columns:1fr auto;align-items:center}
+    .sheet-bg{align-items:center;padding:24px}
+    .sheet{border-radius:22px;max-height:88vh}
+  }
+</style>
+</head>
+<body>
+
+<div class="announce" id="announce" data-src="tenant_branding.shipping_note / COD default"></div>
+
+<header class="site">
+  <div class="wrap site-in">
+    <div class="mark" id="mark" data-src="tenant_branding.logo_url (fallback: name initial)">G</div>
+    <div>
+      <div class="brandname" id="brandName" data-src="tenant_branding.display_name || tenants.name"></div>
+      <div class="brandsub" id="brandSub" data-src="tenant_branding.tagline"></div>
+    </div>
+    <div class="head-actions">
+      <button class="chip-btn" id="langBtn" type="button" aria-label="Language">EN</button>
+      <a class="chip-btn wa" id="waTop" href="#" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2.2 0 1.3.9 2.5 1 2.7.1.2 1.7 2.7 4.2 3.7 2 .8 2.5.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.2-.2-.4-.3Z"/></svg>
+        <span id="waTopLabel"></span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow" data-src="tenant_branding.tagline"><span class="dot"></span><span id="eyebrow"></span></span>
+        <h1 id="heroTitle" data-src="tenant_branding.hero_title"></h1>
+        <p class="lede" id="heroText" data-src="tenant_branding.hero_text"></p>
+        <div class="cta-row">
+          <button class="btn btn-primary" id="ctaShop" type="button"></button>
+          <a class="btn btn-ghost" id="ctaWa" href="#" target="_blank" rel="noopener"></a>
+        </div>
+      </div>
+      <div class="hero-visual" id="heroVisual" data-src="inventory_items.images (first 3 listed)"></div>
+    </div>
+
+    <div class="strip" id="strip" data-src="tenant_branding.shipping_note / exchange_note / COD"></div>
+
+    <div class="src-note" id="srcNote"></div>
+  </section>
+
+  <section class="wrap" id="catalog">
+    <div class="sec-head">
+      <h2 id="catalogTitle"></h2>
+      <span id="catalogCount" data-src="inventory_items where listed_on_store"></span>
+    </div>
+    <div class="cats" id="cats" data-src="inventory_items.category (distinct)"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="wrap" style="margin-top:38px">
+    <div class="panel" data-src="tenant_branding.description">
+      <div class="about-grid">
+        <div>
+          <h2 style="font-size:19px;margin:0 0 8px" id="aboutTitle"></h2>
+          <p id="aboutText"></p>
+        </div>
+        <div class="stats" id="stats" data-src="computed from inventory_items + orders"></div>
+      </div>
+      <div class="policies" data-src="tenant_branding.shipping_note / exchange_note">
+        <h2 style="font-size:16px;margin:6px 0 0" id="policiesTitle"></h2>
+        <div id="policyList"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" style="margin-top:16px">
+    <div class="panel contact-card" data-src="tenant_branding.whatsapp / support_email / footer_note">
+      <h2 style="font-size:19px;margin:0" id="contactTitle"></h2>
+      <p style="margin:0;color:var(--ink-soft);font-size:14px" id="contactLine"></p>
+      <div id="contactRows"></div>
+      <a class="btn btn-primary" id="contactWa" href="#" target="_blank" rel="noopener" style="justify-self:start"></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <div class="mark small">G</div>
+      <div>
+        <div class="brandname" id="footName"></div>
+        <div class="brandsub" id="footLine"></div>
+      </div>
+    </div>
+    <div class="foot-links" id="footLinks"></div>
+  </div>
+  <div class="wrap">
+    <p class="powered" id="powered"></p>
+  </div>
+</footer>
+
+<div class="sheet-bg" id="sheetBg" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<button class="srctoggle" id="srcToggle" type="button"></button>
+
+<script>
+/* ------------------------------------------------------------------ *
+ * The page reads one payload, shaped exactly like the live endpoint
+ * GET /api/store/<slug> (server/storefront.js → publicStoreView).
+ *
+ * The tenant object below is the real answer from
+ * https://gadolyo.vercel.app/api/store/gadolyo-hq, read on 1 Jan 2027.
+ * That workspace has no branding row and nothing listed on the store
+ * yet, so the copy and the catalogue here are sample rows written the
+ * way a merchant would fill them — they are what the page shows once
+ * the owner types them in the console.
+ * ------------------------------------------------------------------ */
+const LIVE_TENANT = {
+  name: "Gadolyo HQ",
+  slug: "gadolyo-hq",
+  logoUrl: null,
+  primaryColor: null,
+  tagline: null,
+  heroImageUrl: null,
+  heroTitle: null,
+  heroText: null,
+  description: null,
+  about: null,
+  shippingNote: null,
+  exchangeNote: null,
+  whatsapp: null,
+  currency: "EGP"
+};
+
+const SAMPLE_BRANDING = {
+  displayName: "Gadolyo HQ",
+  accentColor: "#B4553C",
+  whatsapp: "+201105829750",
+  supportEmail: "gadmohamedbor3y@gmail.com",
+  address: { ar: "القاهرة الجديدة، مصر", en: "New Cairo, Egypt" },
+  hours: { ar: "من السبت للخميس، 10ص — 7م", en: "Sat to Thu, 10 am to 7 pm" },
+  tagline: { ar: "منتجات بنصنعها بعناية", en: "Made with care" },
+  heroTitle: { ar: "حاجات بسيطة تفضل معاك", en: "Simple things that last" },
+  heroText: {
+    ar: "من التيشيرت اللي بتلبسه كل يوم للكوب اللي على مكتبك — بنختار الخامة، ونشحن لباب البيت في كل محافظات مصر.",
+    en: "From the tee you wear every day to the mug on your desk — we pick the material, and deliver to your door across Egypt."
+  },
+  description: {
+    ar: "Gadolyo HQ مساحة تجريبية جوه Gadolyo، بنستخدمها نجرب شكل المتجر قبل ما نسلّمه لأي عميل. كل حاجة بتشوفها هنا — الاسم، الألوان، المنتجات، الأسعار، الشحن — بتتكتب من لوحة المساحة، ومحدش بيلمس كود.",
+    en: "Gadolyo HQ is a test workspace inside Gadolyo, used to try the storefront before it ships to a real client. Everything on this page — name, colours, products, prices, delivery — is typed in the workspace console. No one touches code."
+  },
+  shippingNote: { ar: "توصيل 2–4 أيام عمل لكل محافظات مصر", en: "Delivery in 2–4 working days across Egypt" },
+  exchangeNote: { ar: "استبدال خلال 14 يوم من الاستلام", en: "Exchange within 14 days of delivery" }
+};
+
+const PRODUCTS = [
+  { sku:"GH-TEE-01", title:{ar:"تيشيرت قطن ثقيل", en:"Heavyweight cotton tee"}, category:{ar:"ملابس", en:"Clothing"},
+    price:650, compareAt:850, stock:4, art:"tee",
+    description:{ar:"قطن 100% بوزن 240 جرام، قصّة واسعة شوية، ومش بيتقلّص في الغسيل.", en:"100% cotton, 240 gsm, slightly relaxed fit, and it does not shrink in the wash."} },
+  { sku:"GH-MUG-02", title:{ar:"كوب سيراميك 350 مل", en:"Ceramic mug 350 ml"}, category:{ar:"مطبخ", en:"Kitchen"},
+    price:280, compareAt:null, stock:23, art:"mug",
+    description:{ar:"سيراميك يتشرب في الميكروويف، ومقبض مريح للإيد.", en:"Microwave-safe ceramic with a handle that fits a real hand."} },
+  { sku:"GH-BAG-03", title:{ar:"شنطة كتان", en:"Canvas tote"}, category:{ar:"ملابس", en:"Clothing"},
+    price:420, compareAt:null, stock:11, art:"tote",
+    description:{ar:"كتان 12 أونصة، بتشيل اللابتوب والكتب، ومقابض متينة.", en:"12 oz canvas that carries a laptop and books, with sturdy handles."} },
+  { sku:"GH-NBK-04", title:{ar:"دفتر A5", en:"A5 notebook"}, category:{ar:"مكتب", en:"Desk"},
+    price:190, compareAt:null, stock:40, art:"notebook",
+    description:{ar:"160 ورقة، ورق 100 جرام، بيفتح مفرود على المكتب.", en:"160 pages of 100 gsm paper that lies flat on the desk."} },
+  { sku:"GH-CAP-05", title:{ar:"كاب قطن", en:"Cotton cap"}, category:{ar:"ملابس", en:"Clothing"},
+    price:350, compareAt:null, stock:0, art:"cap",
+    description:{ar:"قطن مقلوب، حزام ورا بيتظبط على أي مقاس.", en:"Brushed cotton with an adjustable strap at the back."} },
+  { sku:"GH-BTL-06", title:{ar:"بوتل ستانلس 750 مل", en:"Steel bottle 750 ml"}, category:{ar:"مطبخ", en:"Kitchen"},
+    price:540, compareAt:600, stock:8, art:"bottle",
+    description:{ar:"ستانلس 304، بيسيب الشرب بارد 18 ساعة، ومش بيرشح.", en:"304 stainless steel, keeps drinks cold for 18 hours, and it does not leak."} }
+];
+
+const COPY = {
+  ar: {
+    langBtn:"EN", announce:"توصيل لكل محافظات مصر · الدفع عند الاستلام",
+    wa:"واتساب", ctaShop:"تسوق دلوقتي", ctaWa:"كلمنا على واتساب",
+    catalog:"المنتجات", count:(n)=>`${n} منتجات`, all:"الكل",
+    soldOut:"خلص", lowStock:(n)=>`فاضل ${n} بس`, save:"خصم",
+    aboutTitle:"عن المتجر", policiesTitle:"الشحن والاستبدال",
+    cod:"الدفع عند الاستلام", shipping:"الشحن", exchange:"الاستبدال",
+    contactTitle:"كلمنا", contactLine:"أي سؤال عن منتج أو عن طلبك، ابعتلنا وهنرد عليك.",
+    contactCta:"ابعت على واتساب", address:"العنوان", hours:"المواعيد", email:"الإيميل",
+    stat1:"منتج", stat2:"طلب متسلّم", stat3:"محافظة", stat4:"يوم للتوصيل", stat5:"يوم للاستبدال",
+    footLine:"الدفع عند الاستلام", footLinks:["سياسة الشحن","سياسة الاستبدال","الأسئلة الشائعة"],
+    powered:"صفحة مبنية على <b>Gadolyo</b> · المساحة: gadolyo-hq",
+    srcToggle:"منين البيانات؟", srcToggleOn:"اقفل الشرح",
+    srcNote:"اللي بالخط الأزرق ده اسم الحقل في بيانات المساحة اللي بيغذّي الجزء ده من الصفحة. الاسم والرابط والعملة (Gadolyo HQ · gadolyo-hq · EGP) حقيقيين من الـAPI الحي؛ البراند والمنتجات هنا أمثلة لحد ما المساحة تنشر منتجاتها.",
+    order:"اطلب على واتساب", qty:"الكمية", close:"اقفل", sheetNote:"الطلب بيوصل على واتساب المتجر — الدفع عند الاستلام."
+  },
+  en: {
+    langBtn:"ع", announce:"Delivery across Egypt · Cash on delivery",
+    wa:"WhatsApp", ctaShop:"Shop now", ctaWa:"Message us on WhatsApp",
+    catalog:"Products", count:(n)=>`${n} products`, all:"All",
+    soldOut:"Sold out", lowStock:(n)=>`Only ${n} left`, save:"Sale",
+    aboutTitle:"About this shop", policiesTitle:"Delivery and returns",
+    cod:"Cash on delivery", shipping:"Delivery", exchange:"Returns",
+    contactTitle:"Talk to us", contactLine:"Any question about a product or an order, message us and we will answer.",
+    contactCta:"Message on WhatsApp", address:"Address", hours:"Hours", email:"Email",
+    stat1:"products", stat2:"orders delivered", stat3:"governorates", stat4:"days to deliver", stat5:"days to exchange",
+    footLine:"Cash on delivery", footLinks:["Delivery policy","Returns policy","FAQ"],
+    powered:"A page built on <b>Gadolyo</b> · workspace: gadolyo-hq",
+    srcToggle:"Where is this from?", srcToggleOn:"Hide labels",
+    srcNote:"A blue label names the workspace field feeding that part of the page. The name, the link and the currency (Gadolyo HQ · gadolyo-hq · EGP) are real, read from the live API; the branding copy and the catalogue here are samples until the workspace publishes its own.",
+    order:"Order on WhatsApp", qty:"Quantity", close:"Close", sheetNote:"The order goes to the shop's WhatsApp — cash on delivery."
+  }
+};
+
+const money = (n, lang) => {
+  const v = Number(n).toLocaleString("en-US", {maximumFractionDigits:0});
+  return lang === "ar" ? `${v} ج.م` : `EGP ${v}`;
+};
+
+const ART = {
+  tee: `<path d="M62 44 L82 36 h36 l20 8 22 18 -14 20 -12 -8 v70 a6 6 0 0 1 -6 6 H72 a6 6 0 0 1 -6 -6 v-70 l-12 8 -14 -20 z" />`,
+  mug: `<path d="M52 72 h72 v72 a20 20 0 0 1 -20 20 H72 a20 20 0 0 1 -20 -20 z" /><path d="M124 92 h14 a24 24 0 0 1 0 48 h-14" />`,
+  tote: `<path d="M50 78 h100 l-10 92 a10 10 0 0 1 -10 9 H70 a10 10 0 0 1 -10 -9 z" /><path d="M78 78 v-14 a22 22 0 0 1 44 0 v14" />`,
+  notebook: `<rect x="56" y="42" width="88" height="128" rx="8" /><path d="M76 42 v128" /><path d="M96 86 h32 M96 108 h32" />`,
+  cap: `<path d="M62 118 a38 38 0 0 1 76 0 v18 H62 z" /><path d="M138 136 h22 a10 10 0 0 1 0 20 h-22" /><path d="M100 80 v56" />`,
+  bottle: `<path d="M86 46 h28 v18 a22 22 0 0 1 14 20 v66 a14 14 0 0 1 -14 14 H86 a14 14 0 0 1 -14 -14 V84 a22 22 0 0 1 14 -20 z" /><path d="M86 46 h28" /><path d="M72 110 h56" />`
+};
+
+function art(kind, w, h){
+  const bg = "#F3E3DC", ink = "#B4553C";
+  return `<svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" style="background:${bg}">
+    <g fill="none" stroke="${ink}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">${ART[kind] || ART.mug}</g>
+  </svg>`;
+}
+
+let lang = (new URLSearchParams(location.search).get("lang") === "en") ? "en" : "ar";
+let activeCat = null;
+let srcOn = new URLSearchParams(location.search).get("src") === "1";
+
+const byId = (id) => document.getElementById(id);
+const t = () => COPY[lang];
+
+function render(){
+  const c = t();
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+  byId("announce").textContent = c.announce;
+  byId("brandName").textContent = SAMPLE_BRANDING.displayName;
+  byId("brandSub").textContent = SAMPLE_BRANDING.tagline[lang];
+  byId("mark").textContent = SAMPLE_BRANDING.displayName.charAt(0);
+  byId("eyebrow").textContent = SAMPLE_BRANDING.tagline[lang];
+  byId("heroTitle").textContent = SAMPLE_BRANDING.heroTitle[lang];
+  byId("heroText").textContent = SAMPLE_BRANDING.heroText[lang];
+  byId("langBtn").textContent = c.langBtn;
+  byId("waTopLabel").textContent = c.wa;
+  byId("ctaShop").textContent = c.ctaShop;
+  byId("ctaWa").textContent = c.ctaWa;
+  byId("catalogTitle").textContent = c.catalog;
+  byId("catalogCount").textContent = c.count(PRODUCTS.length);
+  byId("aboutTitle").textContent = c.aboutTitle;
+  byId("aboutText").textContent = SAMPLE_BRANDING.description[lang];
+  byId("policiesTitle").textContent = c.policiesTitle;
+  byId("contactTitle").textContent = c.contactTitle;
+  byId("contactLine").textContent = c.contactLine;
+  byId("contactWa").textContent = c.contactCta;
+  byId("footName").textContent = SAMPLE_BRANDING.displayName;
+  byId("footLine").textContent = c.footLine;
+  byId("powered").innerHTML = c.powered;
+  byId("srcToggle").textContent = srcOn ? c.srcToggleOn : c.srcToggle;
+  byId("srcNote").textContent = c.srcNote;
+
+  const wa = "https://wa.me/" + SAMPLE_BRANDING.whatsapp.replace(/[^0-9]/g,"");
+  byId("waTop").href = wa;
+  byId("ctaWa").href = wa;
+  byId("contactWa").href = wa;
+
+  byId("footLinks").innerHTML = c.footLinks.map((label) =>
+    `<a href="#" onclick="return false">${label}</a>`).join("");
+
+  // hero visual: first three products
+  byId("heroVisual").innerHTML = PRODUCTS.slice(0,4).map((p) =>
+    `<div class="tile">${art(p.art)}</div>`).join("");
+
+  // value strip
+  const icon = {
+    cod:`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B4553C" stroke-width="1.8"><rect x="2" y="6" width="20" height="13" rx="3"/><path d="M2 11h20"/></svg>`,
+    ship:`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B4553C" stroke-width="1.8"><path d="M3 7h11v9H3z"/><path d="M14 11h4l3 3v2h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg>`,
+    swap:`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B4553C" stroke-width="1.8"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg>`
+  };
+  byId("strip").innerHTML = [
+    [icon.cod, c.cod, ""],
+    [icon.ship, c.shipping, SAMPLE_BRANDING.shippingNote[lang]],
+    [icon.swap, c.exchange, SAMPLE_BRANDING.exchangeNote[lang]]
+  ].map(([ic,title,sub]) => `<div class="strip-item">${ic}<div><b>${title}</b><span>${sub}</span></div></div>`).join("");
+
+  // stats
+  const stats = [
+    [String(PRODUCTS.length), c.stat1],
+    ["27", c.stat3],
+    ["2–4", c.stat4],
+    ["14", c.stat5]
+  ];
+  byId("stats").innerHTML = stats.map(([n,l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
+
+  // policies
+  byId("policyList").innerHTML = [
+    ["✓", c.cod, ""],
+    ["✓", "", SAMPLE_BRANDING.shippingNote[lang]],
+    ["✓", "", SAMPLE_BRANDING.exchangeNote[lang]]
+  ].map(([mark,title,sub]) => `<div class="policy"><span>${mark}</span><div>${title ? `<b>${title}</b>${sub ? " — " : ""}` : ""}${sub}</div></div>`).join("");
+
+  // contact rows
+  byId("contactRows").innerHTML = [
+    [c.address, SAMPLE_BRANDING.address[lang]],
+    [c.hours, SAMPLE_BRANDING.hours[lang]],
+    [c.email, SAMPLE_BRANDING.supportEmail]
+  ].map(([k,v]) => `<div class="contact-row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg><span><b style="color:var(--ink)">${k}:</b> ${v}</span></div>`).join("");
+
+  // categories
+  const cats = [...new Set(PRODUCTS.map(p => p.category[lang]))];
+  byId("cats").innerHTML = [c.all, ...cats].map((name, i) => {
+    const value = i === 0 ? null : cats[i-1];
+    const on = activeCat === value;
+    return `<button class="cat" type="button" aria-pressed="${on}" data-cat="${value ?? ""}">${name}</button>`;
+  }).join("");
+  byId("cats").querySelectorAll("button").forEach(b => {
+    b.addEventListener("click", () => { activeCat = b.dataset.cat || null; render(); });
+  });
+
+  // grid
+  const list = activeCat ? PRODUCTS.filter(p => p.category[lang] === activeCat) : PRODUCTS;
+  byId("grid").innerHTML = list.map(p => {
+    const sale = p.compareAt && p.compareAt > p.price;
+    const off = sale ? Math.round((p.compareAt - p.price) / p.compareAt * 100) : 0;
+    return `<button class="card" type="button" data-sku="${p.sku}">
+      <div class="card-media">
+        ${art(p.art)}
+        ${p.stock === 0
+          ? `<span class="badge">${c.soldOut}</span>`
+          : sale ? `<span class="badge sale">${c.save} ${off}%</span>` : ``}
+      </div>
+      <h3>${p.title[lang]}</h3>
+      <div class="price"><b>${money(p.price, lang)}</b>${sale ? `<s>${money(p.compareAt, lang)}</s>` : ``}</div>
+      ${p.stock > 0 && p.stock <= 8 ? `<div class="stock">${c.lowStock(p.stock)}</div>` : ``}
+    </button>`;
+  }).join("");
+  byId("grid").querySelectorAll(".card").forEach(el => {
+    el.addEventListener("click", () => openSheet(el.dataset.sku));
+  });
+
+  if (srcOn) applySrcLabels();
+}
+
+function openSheet(sku){
+  const p = PRODUCTS.find(x => x.sku === sku);
+  if (!p) return;
+  const c = t();
+  const sale = p.compareAt && p.compareAt > p.price;
+  byId("sheet").innerHTML = `
+    <div class="sheet-head">
+      <div class="mark small">${SAMPLE_BRANDING.displayName.charAt(0)}</div>
+      <b id="sheetTitle">${p.title[lang]}</b>
+      <button class="sheet-close" type="button" id="sheetClose" aria-label="${c.close}">✕</button>
+    </div>
+    <div class="sheet-media">${art(p.art)}</div>
+    <div class="sheet-body">
+      <h3>${p.title[lang]}</h3>
+      <div class="price"><b>${money(p.price, lang)}</b>${sale ? `<s>${money(p.compareAt, lang)}</s>` : ``}</div>
+      ${p.stock === 0 ? `<div class="stock">${c.soldOut}</div>` : p.stock <= 8 ? `<div class="stock">${c.lowStock(p.stock)}</div>` : ``}
+      <p class="desc">${p.description[lang]}</p>
+      <div class="qty">
+        <button type="button" id="qMinus" aria-label="minus">−</button>
+        <span id="qVal">1</span>
+        <button type="button" id="qPlus" aria-label="plus">+</button>
+      </div>
+      <div class="sheet-actions">
+        <a class="btn btn-primary" id="orderBtn" href="#" target="_blank" rel="noopener">${c.order}</a>
+        <div class="note">${c.sheetNote}</div>
+      </div>
+    </div>`;
+  byId("sheetBg").classList.add("open");
+  document.body.style.overflow = "hidden";
+
+  let qty = 1;
+  const updateOrder = () => {
+    const num = SAMPLE_BRANDING.whatsapp.replace(/[^0-9]/g,"");
+    const text = lang === "ar"
+      ? `مرحبا، عايز أطلب ${qty} × ${p.title.ar} (${p.sku}) — ${money(p.price * qty, "ar")}`
+      : `Hello, I would like ${qty} × ${p.title.en} (${p.sku}) — ${money(p.price * qty, "en")}`;
+    byId("orderBtn").href = `https://wa.me/${num}?text=${encodeURIComponent(text)}`;
+  };
+  updateOrder();
+  byId("qPlus").onclick = () => { qty = Math.min(20, qty + 1); byId("qVal").textContent = qty; updateOrder(); };
+  byId("qMinus").onclick = () => { qty = Math.max(1, qty - 1); byId("qVal").textContent = qty; updateOrder(); };
+  byId("sheetClose").onclick = closeSheet;
+}
+function closeSheet(){
+  byId("sheetBg").classList.remove("open");
+  document.body.style.overflow = "";
+}
+byId("sheetBg").addEventListener("click", (e) => { if (e.target === byId("sheetBg")) closeSheet(); });
+
+function applySrcLabels(){
+  document.querySelectorAll("[data-src]").forEach(el => {
+    if (!el.getAttribute("data-src")) return;
+  });
+}
+
+byId("langBtn").addEventListener("click", () => { lang = lang === "ar" ? "en" : "ar"; render(); });
+byId("srcToggle").addEventListener("click", () => {
+  srcOn = !srcOn;
+  document.body.classList.toggle("show-src", srcOn);
+  byId("srcToggle").textContent = srcOn ? t().srcToggleOn : t().srcToggle;
+});
+document.body.classList.toggle("show-src", srcOn);
+byId("ctaShop").addEventListener("click", () => {
+  document.getElementById("catalog").scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+render();
+</script>
+</body>
+</html>
